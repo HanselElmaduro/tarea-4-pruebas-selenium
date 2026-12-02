@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión | Inventario</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="masthead">
+    <div class="container">
+      <p class="eyebrow">Control de existencias</p>
+      <h1>Inventario de productos</h1>
+    </div>
+  </header>
+  <main class="container login">
+    <section class="panel" aria-labelledby="login-title">
+      <h2 id="login-title">Iniciar sesión</h2>
+      <form id="login-form" method="post" action="{{ url_for('login') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label>Usuario
+          <input name="username" autocomplete="username" maxlength="32" required autofocus>
+        </label>
+        <label>Contraseña
+          <input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="64" required>
+        </label>
+        <p class="field-help">La contraseña debe tener de 8 a 64 caracteres.</p>
+        <div class="actions">
+          <button type="submit" id="sign-in">Entrar</button>
+        </div>
+      </form>
+      {% if error %}
+      <p id="login-error" class="notice error" role="alert">{{ error }}</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>
